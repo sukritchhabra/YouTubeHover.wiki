@@ -1,6 +1,6 @@
 ### Creating Options/Settings
 * Define a folder with a unique name in `options/modules`.
-* Create 3 files: `template.html`, `template.js` and `template.css`
+* Create 3 files: `template.html`, `template.js` and `template.scss`
 * Run `gulp`
 
 #### `template.html`
