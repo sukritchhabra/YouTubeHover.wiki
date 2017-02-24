@@ -20,20 +20,41 @@
 * There can be any other markup that helps you get the value for the `input` tag.
 
 #### `template.js`
-* __There should absolutely be a function with the name of your module.__
+* Scope your script in an IIFE.
+* Suggestion:
+    * Your IIFE could have objects for each sub-option containing their init() and restore() functions.
+    * The restore function should be returned to the global scope so that it is accessible to the modules restore function.
     * Ex: Module name: `ColorSelector`.
-    * Default function:
     ```javascript
-        function ColorSelector () { ... }
+        var ColorSelectorModule =
+        (function ($) {
+            ... ...
+            var subOption1 = {
+                init: function () {
+                    ...
+                },
+                
+                restore: function (settings) {
+                    subOption1.init();
+                    ...
+                }
+            }
+
+            return {
+                restoreSubOption1: subOPtion1.restore
+            }
+        })(window.jQuery);
     ```
-    * This is the function that is called once the markup of your module has been loaded.
-    * This function would ideally have event binders to elements in your markup. Any action on these elements will ultimately lead you to come up for a value in the `input` tag.
+    * The `init()` function would ideally have event binders to elements in your markup. Any action on these elements will ultimately lead you to come up for a value in the `input` tag.
 
 * __There should absolutely be a function with the name `yourModuleName_restoreSettings (settings) { ... }`.__
     * Ex: Module name: `ColorSelector`.
     * Restore function:
     ```javascript
-        function ColorSelector_restoreSettings (settings) { ... }
+        function ColorSelector_restoreSettings (settings) { 
+            ...
+            ColorSelectorModule.restoreSubOption1(settings);
+        }
     ```
     * This function gets the settings from chrome in its argument; You can get the value necessary for your markup and setup your markup when the page is loading.
 
