@@ -5,6 +5,7 @@
 * Triggered in: `content.js` in `addIframe()`.
 
 <br>
+
 #### `youtubeHover_iframeRemoved`
 
 * Triggered on: `<body></body>`
@@ -13,6 +14,7 @@
 * Triggered in: `content.js` in `removeIframe()`.
 
 <br>
+
 #### `youtubeHover_playerReady`
 
 * Triggered on: `<body></body>`
@@ -22,6 +24,7 @@
 
 
 <br>
+
 #### `finished-skipping`
 * Triggered on: `<body></body>`
 * Triggered if skips end before `mouseleave`.
