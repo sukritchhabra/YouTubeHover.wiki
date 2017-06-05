@@ -29,3 +29,11 @@
 * Triggered on: `<body></body>`
 * Triggered if skips end before `mouseleave`.
 * Triggered in: `controllers/skipIntervals.js`.
+
+
+<br>
+
+#### `youtubeHover_delayFinished`
+* Triggered on: `<body></body>`
+* Triggered when delay finishes after hovering over a thumbnail.
+* Triggered in: `content.js`.
